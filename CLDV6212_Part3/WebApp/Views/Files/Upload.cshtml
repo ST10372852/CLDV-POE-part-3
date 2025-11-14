@@ -1,0 +1,9 @@
+@{ Layout = "_Layout"; }
+<h2>Upload File</h2>
+<form asp-action="Upload" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <input type="file" name="file" class="form-control" />
+    </div>
+    <button class="btn btn-primary" type="submit">Upload</button>
+    <a class="btn btn-link" asp-action="Index">Back</a>
+</form>

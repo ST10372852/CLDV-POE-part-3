@@ -1,0 +1,24 @@
+@model IEnumerable<CLDV6212POE.SharedStorage.Models.Customer>
+@{ Layout = "_Layout"; }
+<h2>Customers</h2>
+<p><a class="btn btn-primary" asp-action="Create">Add New Customer</a></p>
+<table class="table table-striped">
+<thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Created</th><th></th></tr></thead>
+<tbody>
+@foreach(var c in Model) {
+<tr>
+<td>@c.Name</td>
+<td>@c.Email</td>
+<td>@c.Phone</td>
+<td>@c.CreatedAt.ToLocalTime().ToString("g")</td>
+<td>
+    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@c.Id">Details</a>
+    <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@c.Id">Edit</a>
+    <form method="post" asp-action="Delete" asp-route-id="@c.Id" style="display:inline">
+        <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Delete this customer?')">Delete</button>
+    </form>
+</td>
+</tr>
+}
+</tbody>
+</table>

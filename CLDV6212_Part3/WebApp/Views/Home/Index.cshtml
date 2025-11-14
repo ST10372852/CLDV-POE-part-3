@@ -1,0 +1,81 @@
+@{
+    Layout = "_Layout";
+    var customers = ViewData["Customers"] as IEnumerable<CLDV6212POE.SharedStorage.Models.Customer>;
+    var products = ViewData["Products"] as IEnumerable<CLDV6212POE.SharedStorage.Models.Product>;
+    var orders = ViewData["Orders"] as IEnumerable<CLDV6212POE.SharedStorage.Models.Order>;
+    var files = ViewData["Files"] as IEnumerable<string>;
+}
+<div class="text-center mb-4">
+    <h1 class="display-4">Welcome to ABC Retailers!</h1>
+    <p class="lead">Your one-stop shop for the best deals and latest products</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">View Customers</h5>
+                <p class="card-text">(@(customers?.Count() ?? 0) total)</p>
+                <a href="/Customers" class="btn btn-light">Open</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">View Products</h5>
+                <p class="card-text">(@(products?.Count() ?? 0) total)</p>
+                <a href="/Products" class="btn btn-light">Open</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-dark bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">View Orders</h5>
+                <p class="card-text">(@(orders?.Count() ?? 0) total)</p>
+                <a href="/Orders" class="btn btn-dark">Open</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Upload Files</h5>
+                <p class="card-text">(@(files?.Count() ?? 0) total)</p>
+                <a href="/Files" class="btn btn-light">Open</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-warning">
+    <h5>First Time Setup</h5>
+    <p>If this is your first time running the application, click the button to ensure Azure Storage resources exist and to optionally seed sample data.</p>
+    <form method="post" asp-controller="Home" asp-action="Initialize">
+        <button class="btn btn-warning">Initialize Azure Storage</button>
+    </form>
+</div>
+
+<h3>Featured Products</h3>
+@if(products != null && products.Any()){
+    <div class="row">
+    @foreach(var p in products.Take(6)){
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                @if(!string.IsNullOrEmpty(p.ImageUrl)) {
+                    <img src="@p.ImageUrl" class="card-img-top" style="height:200px; object-fit:cover;" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@p.Name</h5>
+                    <p class="card-text">@p.Description</p>
+                    <p><strong>R @p.Price</strong></p>
+                    <a class="btn btn-primary" asp-controller="Products" asp-action="Details" asp-route-id="@p.Id">View</a>
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+} else {
+    <div class="alert alert-info">No products available yet. <a href="/Products/Create">Add your first product</a>!</div>
+}

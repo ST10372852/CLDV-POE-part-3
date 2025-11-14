@@ -1,0 +1,10 @@
+@model CLDV6212POE.SharedStorage.Models.Customer
+@{ Layout = "_Layout"; }
+<h2>Customer Details</h2>
+<div class="card p-3">
+    <h4>@Model.Name</h4>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Phone:</strong> @Model.Phone</p>
+    <p><strong>Created:</strong> @Model.CreatedAt.ToLocalTime().ToString("g")</p>
+    <a class="btn btn-link" asp-action="Index">Back</a>
+</div>

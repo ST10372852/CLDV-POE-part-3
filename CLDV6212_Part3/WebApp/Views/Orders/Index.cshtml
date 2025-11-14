@@ -1,0 +1,26 @@
+@model IEnumerable<CLDV6212POE.SharedStorage.Models.Order>
+@{ Layout = "_Layout"; var customers = ViewBag.Customers as Dictionary<string,string>; var products = ViewBag.Products as Dictionary<string,string>; }
+<h2>Orders</h2>
+<p><a class="btn btn-primary" asp-action="Create">Create Order</a></p>
+<table class="table table-hover">
+<thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Qty</th><th>Date</th><th>Status</th><th></th></tr></thead>
+<tbody>
+@foreach(var o in Model) {
+<tr>
+<td>@o.Id</td>
+<td>@(customers.ContainsKey(o.CustomerId)?customers[o.CustomerId]:"(unknown)")</td>
+<td>@(products.ContainsKey(o.ProductId)?products[o.ProductId]:"(unknown)")</td>
+<td>@o.Quantity</td>
+<td>@o.OrderDate.ToLocalTime().ToString("g")</td>
+<td>@o.Status</td>
+<td>
+    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@o.Id">Details</a>
+    <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@o.Id">Edit</a>
+    <form method="post" asp-action="Delete" asp-route-id="@o.Id" style="display:inline">
+        <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Delete this order?')">Delete</button>
+    </form>
+</td>
+</tr>
+}
+</tbody>
+</table>

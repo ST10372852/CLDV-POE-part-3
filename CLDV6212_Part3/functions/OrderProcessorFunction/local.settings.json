@@ -1,0 +1,10 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "DefaultEndpointsProtocol=https;AccountName=fumi7;AccountKey=mgn/B6n3v8giwxlslzP4vDVFlVEIJvIHZgz+vc8755jNcg5rzrRTvxAuwTp+SHGCuuWUTXzGqEyc+AStAQz6cQ==;EndpointSuffix=core.windows.net",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet",
+    "ServiceBusConnection": "[SERVICE_BUS_CONNECTION_STRING]",
+    "ConnectionStrings__RetailDb": "[RETAIL_DB_CONNECTION_STRING]"
+  }
+}
+

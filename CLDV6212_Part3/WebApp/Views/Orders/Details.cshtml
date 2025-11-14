@@ -1,0 +1,12 @@
+@model CLDV6212POE.SharedStorage.Models.Order
+@{ Layout = "_Layout"; }
+<h2>Order Details</h2>
+<div class="card p-3">
+    <p><strong>Order ID:</strong> @Model.Id</p>
+    <p><strong>Customer:</strong> @ViewBag.CustomerName</p>
+    <p><strong>Product:</strong> @ViewBag.ProductName</p>
+    <p><strong>Qty:</strong> @Model.Quantity</p>
+    <p><strong>Date:</strong> @Model.OrderDate.ToLocalTime().ToString("g")</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <a class="btn btn-link" asp-action="Index">Back</a>
+</div>

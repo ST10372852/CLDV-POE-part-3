@@ -1,0 +1,12 @@
+@model IEnumerable<string>
+@{ Layout = "_Layout"; }
+<h2>Uploaded Files</h2>
+<p><a class="btn btn-primary" asp-action="Upload">Upload File</a></p>
+<table class="table table-striped">
+<thead><tr><th>File name</th></tr></thead>
+<tbody>
+@foreach(var f in Model) {
+<tr><td>@f</td></tr>
+}
+</tbody>
+</table>

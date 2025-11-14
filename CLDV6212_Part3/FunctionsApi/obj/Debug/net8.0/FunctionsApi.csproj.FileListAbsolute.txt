@@ -1,0 +1,5 @@
+C:\Games\Final CLDV POE\CLDV6212_Part1_FullFunctions_restored\FunctionsApi\obj\Debug\net8.0\FunctionsApi.csproj.AssemblyReference.cache
+C:\Games\Final CLDV POE\CLDV6212_Part1_FullFunctions_restored\FunctionsApi\obj\Debug\net8.0\FunctionsApi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Games\Final CLDV POE\CLDV6212_Part1_FullFunctions_restored\FunctionsApi\obj\Debug\net8.0\FunctionsApi.AssemblyInfoInputs.cache
+C:\Games\Final CLDV POE\CLDV6212_Part1_FullFunctions_restored\FunctionsApi\obj\Debug\net8.0\FunctionsApi.AssemblyInfo.cs
+C:\Games\Final CLDV POE\CLDV6212_Part1_FullFunctions_restored\FunctionsApi\obj\Debug\net8.0\FunctionsApi.csproj.CoreCompileInputs.cache
